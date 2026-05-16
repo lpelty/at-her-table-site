@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #2c211c;
+  --color-cream: #f5efe7;
+  --color-cream-warm: #efe7dc;
+  --color-rose: #c8a2a0;
+  --color-rose-soft: #e2c8c6;
+  --color-olive: #7a7b5d;
+  --color-gold: #b68a52;
+  --color-gold-deep: #a07840;
+  --color-wine: #6d3d47;
+  --color-clay: #d8b7a3;
+  --color-taupe: #b7a89b;
+
+  --font-serif: var(--font-serif), "Cormorant Garamond", "Playfair Display", serif;
+  --font-sans: var(--font-sans), "Inter", "Avenir", system-ui, sans-serif;
+
+  --tracking-editorial: 0.14em;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #b68a52;
+  color: #f5efe7;
+}
+
+/* Section reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 1100ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 1100ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Painterly atmospheric backgrounds used as image placeholders */
+.atmos-candlelight {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 38%, rgba(255, 214, 153, 0.55), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(109, 61, 71, 0.55), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 90% 70%, rgba(122, 123, 93, 0.4), transparent 70%),
+    linear-gradient(180deg, #1a120e 0%, #2c211c 60%, #1f1612 100%);
+}
+
+.atmos-table {
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(245, 239, 231, 0.85), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 30% 90%, rgba(182, 138, 82, 0.35), transparent 70%),
+    linear-gradient(135deg, #d8b7a3 0%, #c8a2a0 100%);
+}
+
+.atmos-linen {
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 30%, rgba(245, 239, 231, 0.85), transparent 65%),
+    radial-gradient(ellipse 70% 60% at 30% 80%, rgba(216, 183, 163, 0.85), transparent 70%),
+    linear-gradient(160deg, #f5efe7 0%, #efe7dc 100%);
+}
+
+.atmos-wine {
+  background:
+    radial-gradient(ellipse 60% 50% at 40% 40%, rgba(200, 162, 160, 0.55), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 80% 80%, rgba(182, 138, 82, 0.35), transparent 70%),
+    linear-gradient(135deg, #6d3d47 0%, #2c211c 100%);
+}
+
+.atmos-salon {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(245, 239, 231, 0.4), transparent 70%),
+    linear-gradient(180deg, #7a7b5d 0%, #2c211c 100%);
+}
+
+/* Subtle film grain overlay for atmospheric depth */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
+}
+
+.hairline {
+  width: 64px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+  display: inline-block;
+}
